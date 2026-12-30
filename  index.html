@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>توزيع المنهج – معلمات ابتدائية النهضة الأولى للبنات</title>
+<meta name="claude:search" content="لوحة مدرسية عربية تعرض أيقونة لكل معلمة في مدرسة ابتدائية للبنات، وعند الضغط على الأيقونة يُفتح ملف توزيع المنهج للفصل الدراسي الثاني. فيها بحث بالاسم وشبكة بطاقات. تشبه بوابة أو دليل معلمات.">
+<style>
+:root{--bg:#f2f7f6;--card:#fff;--ink:#1c2b2a;--mut:#5f706e;--line:#d9e6e3;--pri:#0f6e68;--dk:#0b4f4a;--acc:#e8a33d;--hl:#eaf4f2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1918;--card:#182826;--ink:#e8f1ef;--mut:#9db1ae;--line:#2a3d3a;--pri:#3fb8ae;--dk:#0b3a37;--hl:#1f3431;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1918;--card:#182826;--ink:#e8f1ef;--mut:#9db1ae;--line:#2a3d3a;--pri:#3fb8ae;--dk:#0b3a37;--hl:#1f3431;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.6}
+header{background:var(--dk);color:#fff;padding:22px 16px 26px}
+.in{max-width:1080px;margin:0 auto}
+.gov{font-size:13px;color:#cadfdb}
+h1{font-size:clamp(22px,4vw,32px);margin:6px 0 2px}
+.term{color:var(--acc);font-weight:bold}
+main{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+input{flex:1;min-width:200px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.cnt{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.t{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 8px;text-align:center;cursor:pointer;font:inherit;color:var(--ink)}
+.t:hover,.t:focus-visible{border-color:var(--pri);outline:none;transform:translateY(-2px)}
+.av{width:64px;height:64px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center}
+.av svg{width:34px;height:34px;fill:#fff}
+.nm{font-weight:bold;display:block}
+.st{font-size:12px;color:var(--mut)}
+.st.ok{color:var(--pri)}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:12px;z-index:5}
+#ov.show{display:flex}
+.box{background:var(--card);border-radius:16px;width:min(900px,100%);height:min(88vh,100%);display:flex;flex-direction:column;overflow:hidden}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:var(--hl);border-bottom:1px solid var(--line)}
+.bh b{font-size:18px}
+.x{border:0;background:var(--pri);color:#fff;border-radius:10px;padding:8px 16px;font:inherit;cursor:pointer}
+.bd{flex:1;min-height:0}
+.bd iframe{width:100%;height:100%;border:0}
+.empty{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--mut);text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div class="gov">المملكة العربية السعودية | مكتب تعليم الروضة</div>
+  <h1>ابتدائية النهضة الأولى للبنات</h1>
+  <div>توزيع المنهج – <span class="term">الفصل الدراسي الثاني</span></div>
+</div></header>
+<main>
+  <div class="bar">
+    <input id="q" type="search" placeholder="ابحثي عن معلمة بالاسم…" aria-label="بحث عن معلمة">
+    <span class="cnt" id="cnt"></span>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+<div id="ov" role="dialog" aria-modal="true" aria-labelledby="ttl">
+  <div class="box">
+    <div class="bh"><b id="ttl"></b><button class="x" id="close">إغلاق</button></div>
+    <div class="bd" id="bd"></div>
+  </div>
+</div>
+<script>
+// pdf: ضعي هنا بيانات ملف توزيع المنهج لكل معلمة عند إضافته (null = لم يُضف بعد)
+const T=[
+"أمل السكران","أمل المطرفي","أمل الميموني","ريم الدوسري","سارة القحطاني","سارة العتيبي",
+"سما العتيبي","سوريا الشهري","علياء الغامدي","غزيل العتيبي","فوزية العنزي","مزنة مانع العتيبي",
+"مزنة فهاد الحربي","منى الزهراني","منال العوفي","مهرة المطيري","هدى العنزي","هالة المالكي"
+].map(n=>({n,pdf:null}));
+const cols=["#0f6e68","#2f8f83","#5b7c99","#c8553d","#b8832a"];
+const user='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5Z"/></svg>';
+const grid=document.getElementById("grid"),cnt=document.getElementById("cnt"),q=document.getElementById("q");
+function render(){
+ const s=q.value.trim();
+ const L=T.filter(t=>t.n.includes(s));
+ cnt.textContent=L.length+" من "+T.length+" معلمة";
+ grid.innerHTML="";
+ L.forEach(t=>{
+  const i=T.indexOf(t);
+  const b=document.createElement("button");
+  b.className="t";
+  b.innerHTML=`<div class="av" style="background:${cols[i%cols.length]}">${user}</div><span class="nm">${t.n}</span><span class="st ${t.pdf?"ok":""}">${t.pdf?"توزيع المنهج متاح":"لم يُضف بعد"}</span>`;
+  b.onclick=()=>open(t);
+  grid.appendChild(b);
+ });
+}
+const ov=document.getElementById("ov"),bd=document.getElementById("bd");
+function open(t){
+ document.getElementById("ttl").textContent="توزيع المنهج – "+t.n;
+ bd.innerHTML=t.pdf?`<iframe src="${t.pdf}" title="توزيع المنهج"></iframe>`:`<div class="empty"><b>لم يُضف توزيع المنهج لهذه المعلمة بعد</b><span>سيظهر هنا ملف الـ PDF فور إضافته.</span></div>`;
+ ov.classList.add("show");
+}
+function shut(){ov.classList.remove("show");bd.innerHTML=""}
+document.getElementById("close").onclick=shut;
+ov.addEventListener("click",e=>{if(e.target===ov)shut()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")shut()});
+q.addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
